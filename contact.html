@@ -703,24 +703,47 @@
 <h3 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #333; margin-bottom: 25px;">
                         Send us a Message</h3>
 <form action="https://formspree.io/f/xeoyyrvj" id="contactForm" method="POST">
+<input id="productInterest" name="product_interest" type="hidden" value=""/>
 <div class="form-grid">
 <div>
-<label class="form-label">Name</label>
-<input class="form-input" name="name" required="" type="text"/>
+<label class="form-label" for="contactName">Name <span style="color: #dc3545;">*</span></label>
+<input autocomplete="name" class="form-input" id="contactName" name="name" required="" type="text"/>
 </div>
 <div>
-<label class="form-label">Email</label>
-<input class="form-input" name="email" required="" type="email"/>
+<label class="form-label" for="contactEmail">Email <span style="color: #dc3545;">*</span></label>
+<input autocomplete="email" class="form-input" id="contactEmail" name="email" required="" type="email"/>
+</div>
+</div>
+<div class="form-grid">
+<div>
+<label class="form-label" for="contactCompany">Company Name <span style="color: #dc3545;">*</span></label>
+<input autocomplete="organization" class="form-input" id="contactCompany" name="company" required="" type="text"/>
+</div>
+<div>
+<label class="form-label" for="contactPhone">Phone / WhatsApp <span style="color: #888; font-weight: 400;">(Optional)</span></label>
+<input autocomplete="tel" class="form-input" id="contactPhone" name="phone" type="tel"/>
+</div>
+</div>
+<div class="form-grid">
+<div>
+<label class="form-label" for="contactQuantity">Estimated Annual Quantity <span style="color: #888; font-weight: 400;">(Optional)</span></label>
+<input class="form-input" id="contactQuantity" name="annual_quantity" type="text"/>
+</div>
+<div>
+<label class="form-label" for="contactDrawingLink">Drawing Download Link <span style="color: #888; font-weight: 400;">(Optional)</span></label>
+<input class="form-input" id="contactDrawingLink" name="drawing_link" placeholder="https://..." type="url"/>
+<small style="display: block; margin-top: 6px; font-size: 12px; color: #666; line-height: 1.4;">Google Drive / Dropbox / WeTransfer links accepted (STEP / DWG / PDF).</small>
 </div>
 </div>
 <div class="form-group">
-<label class="form-label">Subject</label>
-<input class="form-input" name="subject" required="" type="text"/>
+<label class="form-label" for="contactSubject">Subject <span style="color: #dc3545;">*</span></label>
+<input class="form-input" id="contactSubject" name="subject" required="" type="text"/>
 </div>
 <div class="form-group">
-<label class="form-label">Message</label>
-<textarea class="form-textarea" name="message" required="" rows="4"></textarea>
+<label class="form-label" for="contactMessage">Message <span style="color: #dc3545;">*</span></label>
+<textarea class="form-textarea" id="contactMessage" name="message" required="" rows="5"></textarea>
 </div>
+<p style="font-size: 13px; color: #555; margin: -5px 0 20px 0; line-height: 1.5;">For larger files, you may also email your drawings directly to <a href="mailto:YS@yehsheng.com" style="color: #002FA7; font-weight: 500;">YS@yehsheng.com</a>.</p>
 <button class="submit-btn" id="submitBtn" type="submit">
                             Send Message
                         </button>
@@ -797,6 +820,35 @@
             const menu = document.getElementById('mobileMenu');
             menu.classList.toggle('active');
         }
+
+        // Pre-fill RFQ fields from ?product= query parameter (whitelist only)
+        document.addEventListener("DOMContentLoaded", function () {
+            const productMap = {
+                rotors: "Gerotor Inner & Outer Rotors",
+                structural: "Custom Structural Parts",
+                shock: "Shock Absorber Components",
+                drone: "Drone & UAV Components",
+                industrial: "Industrial & Sewing Parts",
+                stainless: "Stainless Steel PM Parts"
+            };
+            const params = new URLSearchParams(window.location.search);
+            const productKey = params.get("product");
+            if (productKey && Object.prototype.hasOwnProperty.call(productMap, productKey)) {
+                const productName = productMap[productKey];
+                const hiddenInput = document.getElementById("productInterest");
+                const subjectInput = document.getElementById("contactSubject");
+                const messageInput = document.getElementById("contactMessage");
+                if (hiddenInput) {
+                    hiddenInput.value = productKey;
+                }
+                if (subjectInput && !subjectInput.value.trim()) {
+                    subjectInput.value = "RFQ: " + productName;
+                }
+                if (messageInput && !messageInput.value.trim()) {
+                    messageInput.value = "I would like to request a quote for " + productName + ".\n\nPart name / drawing no.:\nMaterial (if known):\nEstimated annual quantity:\nTarget delivery date:\n";
+                }
+            }
+        });
 
         const form = document.getElementById("contactForm");
 
