@@ -180,7 +180,7 @@
 
             /* Typography Adjustments */
             h1 {
-                font-size: 42px !important;
+                font-size: clamp(26px, 7.5vw, 42px) !important;
                 line-height: 1.2 !important;
             }
 
@@ -756,7 +756,7 @@
 <li style="color: #333; font-weight: 500;">Produkte</li>
 </ol>
 </nav>
-<h1 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 42px; font-weight: 400; color: #1a1a1a; margin-bottom: 20px; text-align: center; text-transform: uppercase; letter-spacing: 0.03em;">Katalog für Pulvermetallurgie &amp; Sinterteile</h1><div class="category-filter-container">
+<h1 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 42px; font-weight: 400; color: #1a1a1a; margin-bottom: 20px; text-align: center; text-transform: uppercase; letter-spacing: 0.03em; overflow-wrap: break-word; hyphens: auto;">Katalog für Pulvermetallurgie &amp; Sinterteile</h1><div class="category-filter-container">
 <button aria-selected="true" class="category-pill active" onclick="filterCategory('all', this)">Alle Produkte</button>
 <button aria-selected="false" class="category-pill" onclick="filterCategory('gears', this)">Zahnräder</button>
 <button aria-selected="false" class="category-pill" onclick="filterCategory('oil-pump', this)">Ölpumpenrotoren</button>

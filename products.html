@@ -1263,6 +1263,13 @@ function handleProductHash() {
     const targetCat = hashMap[hash];
     if (!targetCat) return;
 
+    const drawer = document.getElementById('mobileMenu');
+    if (drawer && drawer.style.display === 'flex') {
+        drawer.style.display = 'none';
+        const mBtn = document.querySelector('.mobile-menu-btn');
+        if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
+    }
+
     const pills = Array.from(document.querySelectorAll('.category-pill'));
     const targetBtn = pills.find(btn => (btn.getAttribute('onclick') || '').includes("'" + targetCat + "'"));
     if (targetBtn) {
