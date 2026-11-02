@@ -44,104 +44,6 @@
             overflow-x: hidden;
         }
 
-        /* Modal Styles */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 12px;
-            max-width: 800px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-            animation: modalFadeIn 0.3s ease;
-        }
-
-        @keyframes modalFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 28px;
-            color: #555;
-            cursor: pointer;
-            z-index: 10;
-            line-height: 1;
-        }
-
-        .modal-close:hover {
-            color: #000;
-        }
-
-        .modal-body {
-            padding: 40px;
-        }
-
-        .modal-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        @media (max-width: 768px) {
-            .modal-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-body {
-                padding: 25px;
-            }
-        }
-
-        .spec-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-
-        .spec-table th,
-        .spec-table td {
-            padding: 12px;
-            border-bottom: 1px solid #eee;
-            text-align: left;
-            font-size: 14px;
-        }
-
-        .spec-table th {
-            color: #002FA7;
-            font-weight: 600;
-            width: 40%;
-        }
-
-        .spec-table td {
-            color: #555;
-        }
-
         a {
             text-decoration: none;
             color: inherit;
@@ -888,7 +790,7 @@
 <h3 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; margin-bottom: 15px;">
                     机器人齿轮系统</h3>
 <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">适用于机器人关节、致动器与伺服马达的高精度行星齿轮组与自润滑青铜轴套。</p>
-<a href="gears.html" style="color: #996B1D; font-weight: 600; font-size: 14px;">查看齿轮产品 →</a>
+<a href="gears.html#robotics" style="color: #996B1D; font-weight: 600; font-size: 14px;">查看机器人齿轮选项 →</a>
 </div>
 </div>
 </div>
@@ -993,11 +895,12 @@
         </p>
 <div class="flex-col-mobile" style="display: flex; justify-content: space-between; gap: 30px; margin-bottom: 50px;">
 <!-- Step 1 -->
+<!-- TODO: 若 Formspree 升級支援檔案上傳，改回上傳描述並在 contact.html 加 <input type="file"> -->
 <div style="flex: 1; padding: 30px; background: #f8f9fa; border-radius: 8px; border-bottom: 3px solid #002FA7;">
 <div style="font-size: 40px; margin-bottom: 15px; color: #002FA7;">1️⃣</div>
 <h3 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 20px; color: #1a1a1a; margin-bottom: 10px;">提交图纸 (PDF / STEP / DWG)</h3>
 <p style="color: #555; font-size: 14px; line-height: 1.6; margin: 0;">
-                    通过我们的安全<a href="contact.html" style="color: #996B1D; font-weight: 600;">联络页面</a>上传您的 2D/3D CAD 图纸 (STEP、DWG、PDF)，或直接寄送至 <a href="mailto:YS@yehsheng.com" style="color: #002FA7; font-weight: 600;">YS@yehsheng.com</a>。
+                    请通过 Email 发送 2D/3D 图纸（STEP、DWG、PDF）至 <a href="mailto:YS@yehsheng.com" style="color: #002FA7; font-weight: 600;">YS@yehsheng.com</a>，或通过<a href="contact.html" style="color: #996B1D; font-weight: 600;">联系表单</a>提供下载链接。
                 </p>
 </div>
 <!-- Step 2 -->
@@ -1077,178 +980,6 @@
 </div>
 </div>
 </footer>
-<!-- Modal Container -->
-<div class="modal-overlay" id="productModal" onclick="closeModal(event)">
-<div class="modal-content" onclick="event.stopPropagation()">
-<span class="modal-close" onclick="closeModal()">×</span>
-<div class="modal-body" id="modalBody">
-<!-- Content will be injected here -->
-</div>
-</div>
-</div>
-<script>
-        function toggleMenu() {
-            var menu = document.getElementById('mobileMenu');
-            if (menu.style.display === 'flex') {
-                menu.style.display = 'none';
-            } else {
-                menu.style.display = 'flex';
-            }
-        }
-
-        // Product Data
-        const productData = {
-            gears: {
-                title: "精密烧结齿轮",
-                images: ["../images/precision_gears_transparent.png", "../images/gear_assembly.jpg"],
-                description: "我们的核心竞争力在于制造高精密度粉末冶金齿轮。从正齿轮、螺旋齿轮到伞齿轮与行星齿轮组，出炉即达 AGMA 8–9 级与 JIS 4–5 级精度标准。",
-                specs: [
-                    { label: "材料规格", value: "铁铜碳钢 (FC-0208)、镍合金钢 (FN-0205)" },
-                    { label: "成品密度", value: "6.8 - 7.0 g/cm³" },
-                    { label: "表面硬度", value: "烧结态：HRB < 60｜热处理：HRC 40｜蒸气处理：HRB ≥ 65（依粉末配方调整）" },
-                    { label: "齿轮精度", value: "JIS 4–5 级" },
-                    { label: "尺寸公差", value: "+/- 0.01mm" },
-                    { label: "应用领域", value: "汽车与摩托车传动系统、电动工具齿轮箱、家用电器" }
-                ]
-            },
-            rotors: {
-                title: "油泵转子组 (Gerotor)",
-                image: "../images/InnerandOuterRotor_optimized.png",
-                description: "冶圣工业专精于制造高精密度内外摆线油泵转子组（Gerotor）。粉末冶金制程非常适合生产此类复杂摆线齿形，确保内外转子完美啮合，实现最高容积效率与极低运转噪音。",
-                specs: [
-                    { label: "产品类型", value: "摆线转子组（内转子与外转子配对）" },
-                    { label: "材料规格", value: "铁铜碳钢 (FC-0208)" },
-                    { label: "成品密度", value: "6.6 - 7.0 g/cm³" },
-                    { label: "表面硬度", value: "烧结态：HRB < 60｜热处理：HRC 40｜蒸气处理：HRB ≥ 65（依粉末配方调整）" },
-                    { label: "尺寸公差", value: "+/- 0.01mm" },
-                    { label: "应用领域", value: "引擎机油泵、变速箱油泵、燃油泵" }
-                ]
-            },
-            structural: {
-                title: "高强度结构零件",
-                image: "../images/ComputerandOtherParts_refined.png",
-                description: "我们生产可取代传统铸件与切削件的复杂结构零组件。近净成型（Net-Shape）技术可直接压制出盲孔、沟槽与多段阶梯等精密几何特征，大幅减少二次加工成本。",
-                specs: [
-                    { label: "材料规格", value: "铁碳钢、铜钢合金、不锈钢" },
-                    { label: "成品密度", value: "6.4 - 7.1 g/cm³" },
-                    { label: "表面粗糙度", value: "Ra 1.6 - 3.2 µm" },
-                    { label: "表面处理", value: "可提供镀锌、镀镍、染黑处理" },
-                    { label: "尺寸公差", value: "+/- 0.01mm" },
-                    { label: "应用领域", value: "精密锁具机构、避震器组件、事务机器" }
-                ]
-            },
-            stainless: {
-                title: "不锈钢烧结零件",
-                images: ["../images/stainless_parts_v3.png", "../images/water_meter_assembly_v4.png"],
-                description: "专为严苛环境设计，我们的不锈钢粉末冶金零件兼具卓越的耐腐蚀性与机械强度，非常适合医疗器械、食品加工设备、智慧水表与船舶五金应用。",
-                specs: [
-                    { label: "材料规格", value: "SS304、SS316L、SS410、17-4PH" },
-                    { label: "成品密度", value: "6.5 - 7.0 g/cm³" },
-                    { label: "烧结制程", value: "氢氮保护气氛高温烧结" },
-                    { label: "尺寸公差", value: "+/- 0.01mm" },
-                    { label: "应用领域", value: "医疗器械、食品机械、水表与船舶五金" }
-                ]
-            },
-            robotics: {
-                title: "机器人与自动化零件",
-                image: "../images/robotics_wireframe_white.jpg",
-                description: "专为新世代自动化设备打造的精密零组件。我们提供机械手臂使用之轻量化高强度行星齿轮组与关节零件，以及免维护运转的含油自润轴衬。",
-                specs: [
-                    { label: "材料规格", value: "高强度扩散合金钢、青铜合金" },
-                    { label: "产品特点", value: "真空含油自润、低摩擦系数" },
-                    { label: "精密能力", value: "可制造模数 < 0.5 之微小精密齿轮" },
-                    { label: "尺寸公差", value: "+/- 0.01mm" },
-                    { label: "应用领域", value: "机器人关节、伺服马达、线性致动器" }
-                ]
-            },
-            drone: {
-                title: "无人机 (UAV) 精密零件",
-                image: "../images/drone_wireframe_white.jpg",
-                description: "我们的轻量化粉末冶金解决方案是提升无人机性能的关键。我们制造兼具高结构强度与减重效益的马达外壳、螺旋桨转接座与云台机构件。",
-                specs: [
-                    { label: "材料规格", value: "轻量化合金、高强度不锈钢与软磁合金" },
-                    { label: "轻量化效益", value: "较传统切削件减轻高达 30% 重量" },
-                    { label: "机械强度", value: "优异的动态负载抗疲劳特性" },
-                    { label: "尺寸公差", value: "+/- 0.01mm" },
-                    { label: "应用领域", value: "无人机马达、光学云台系统、起落架机构" }
-                ]
-            },
-            shock: {
-                title: "避震器与悬吊系统零件",
-                image: "../images/shock_absorber_optimized.png",
-                description: "冶圣制造避震器活塞、导杆座（Rod Guide）与底阀等关键悬吊系统组件。所有零件皆针对汽车与摩托车悬吊系统所需之高耐久性、气密性与精密配合度进行工程优化。",
-                specs: [
-                    { label: "材料规格", value: "铁碳铜合金 (FC-0205, FC-0208)" },
-                    { label: "成品密度", value: "6.4 - 6.8 g/cm³（受控孔隙率）" },
-                    { label: "表面处理", value: "蒸气处理封孔／烧结态精密整型" },
-                    { label: "耐磨特性", value: "高表面硬度，适合高频率往复滑动接触" },
-                    { label: "尺寸公差", value: "+/- 0.01mm" },
-                    { label: "应用领域", value: "汽车避震器、机车悬吊系统、工业阻尼器" }
-                ]
-            },
-            industrial: {
-                title: "工业机械与缝纫机零件",
-                image: "../images/industrial_sewing_final.png",
-                description: "我们为工业缝纫机与自动化机械生产结构复杂的精密零件。粉末冶金制程可一次成型凸轮、连杆与轴套等复杂几何结构，较传统切削加工大幅降低生产成本。",
-                specs: [
-                    { label: "材料规格", value: "铁铜合金、青铜、不锈钢" },
-                    { label: "成型精度", value: "近净成型，极少或无须二次加工" },
-                    { label: "产品特点", value: "复杂 3D 几何形状、可选配含油自润处理" },
-                    { label: "成本效益", value: "极高材料利用率 (>95%)" },
-                    { label: "尺寸公差", value: "+/- 0.01mm" },
-                    { label: "应用领域", value: "工业缝纫机、纺织机械、气动与电动工具" }
-                ]
-            }
-        };
-
-        function openModal(productId) {
-            const data = productData[productId];
-            if (!data) return;
-
-            const modalBody = document.getElementById('modalBody');
-            const modal = document.getElementById('productModal');
-
-            // Build Specs Table HTML
-            let specsHtml = '<table class="spec-table"><tbody>';
-            data.specs.forEach(spec => {
-                specsHtml += `<tr><th>${spec.label}</th><td>${spec.value}</td></tr>`;
-            });
-            specsHtml += '</tbody></table>';
-
-            // Handle images (single or multiple)
-            let imagesHtml = '';
-            if (data.images && data.images.length > 0) {
-                imagesHtml = data.images.map(imgSrc => `
-                    <img src="${imgSrc}" alt="${data.title}" style="width: 100%; border-radius: 8px; object-fit: contain; max-height: 300px; margin-bottom: 10px; background-color: #f8f9fa; padding: 10px;" loading="lazy">
-                `).join('');
-            } else {
-                imagesHtml = `<img src="${data.image}" alt="${data.title}" style="width: 100%; border-radius: 8px; object-fit: contain; max-height: 300px; background-color: #f8f9fa; padding: 10px;" loading="lazy">`;
-            }
-
-            // Inject Content
-            modalBody.innerHTML = `
-                <div class="modal-grid">
-                    <div style="display: flex; flex-direction: column; gap: 15px;">
-                        ${imagesHtml}
-                    </div>
-                    <div>
-                        <h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; color: #1a1a1a; margin-top: 0; margin-bottom: 20px;">${data.title}</h2>
-                        <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">${data.description}</p>
-                        ${specsHtml}
-                    </div>
-                </div>
-            `;
-
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
-        }
-
-        function closeModal(event) {
-            if (event && event.target !== event.currentTarget) return;
-            document.getElementById('productModal').style.display = 'none';
-            document.body.style.overflow = 'auto'; // Restore scrolling
-        }
-    </script>
 <script>
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
@@ -1471,44 +1202,9 @@ function closeFloatingCTA(e) {
         }
     }
 </script>
-<script id="category-filter-script">
-function filterCategory(cat, btn) {
-    const pills = document.querySelectorAll('.category-pill');
-    pills.forEach(p => {
-        p.classList.remove('active');
-        p.setAttribute('aria-selected', 'false');
-    });
-    if (btn) {
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-    }
-
-    const cards = document.querySelectorAll('.product-card-item, .app-card-item, .resource-card-item, .industry-card-3d, .case-card-link');
-    cards.forEach(card => {
-        const itemCat = card.getAttribute('data-category');
-        if (!itemCat) return;
-        if (cat === 'all' || itemCat === cat) {
-            card.style.display = card.tagName === 'A' ? 'block' : 'flex';
-            if (card.classList.contains('industry-card-3d')) card.style.display = 'block';
-            card.style.opacity = '1';
-        } else {
-            card.style.display = 'none';
-        }
-    });
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-    let hash = window.location.hash.replace('#', '').replace('-section', '');
-    if (hash) {
-        const targetBtn = document.querySelector(`.category-pill[data-target="${hash}"]`);
-        if (targetBtn) {
-            filterCategory(hash, targetBtn);
-        }
-    }
-});
-</script>
 <script id="products-filter-script">
 function filterCategory(cat, btn) {
+    // update pill buttons
     const pills = document.querySelectorAll('.category-pill');
     pills.forEach(p => {
         p.classList.remove('active');
@@ -1519,17 +1215,73 @@ function filterCategory(cat, btn) {
         btn.setAttribute('aria-selected', 'true');
     }
 
+    // filter category sections (#gears-section, #rotors-section, #structural-section, #stainless-section)
+    const sectionMap = {
+        'gears': 'gears-section',
+        'oil-pump': 'rotors-section',
+        'structural': 'structural-section',
+        'stainless': 'stainless-section'
+    };
+    Object.keys(sectionMap).forEach(key => {
+        const sec = document.getElementById(sectionMap[key]);
+        if (sec) {
+            sec.style.display = (cat === 'all' || cat === key) ? 'block' : 'none';
+        }
+    });
+
+    // filter card grid
     const cards = document.querySelectorAll('.product-card-item');
     cards.forEach(card => {
         const itemCat = card.getAttribute('data-category');
         if (cat === 'all' || itemCat === cat) {
-            card.style.display = '';
+            card.style.display = 'flex';
             card.style.opacity = '1';
         } else {
             card.style.display = 'none';
         }
     });
 }
+
+// Auto filter and scroll on page load or hashchange
+function handleProductHash() {
+    const hash = window.location.hash;
+    if (!hash) return;
+
+    const hashMap = {
+        '#rotors-section': 'oil-pump',
+        '#structural-section': 'structural',
+        '#stainless-section': 'stainless'
+    };
+    const targetCat = hashMap[hash];
+    if (!targetCat) return;
+
+    const drawer = document.getElementById('mobileMenu');
+    if (drawer && drawer.style.display === 'flex') {
+        drawer.style.display = 'none';
+        const mBtn = document.querySelector('.mobile-menu-btn');
+        if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    const pills = Array.from(document.querySelectorAll('.category-pill'));
+    const targetBtn = pills.find(btn => (btn.getAttribute('onclick') || '').includes("'" + targetCat + "'"));
+    if (targetBtn) {
+        filterCategory(targetCat, targetBtn);
+    }
+
+    const targetSec = document.querySelector(hash) || document.getElementById('product-cards-grid');
+    if (targetSec) {
+        const nav = document.querySelector('.main-nav');
+        const navHeight = nav ? nav.offsetHeight : 0;
+        const targetTop = targetSec.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+        window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: 'smooth'
+        });
+    }
+}
+
+window.addEventListener('DOMContentLoaded', handleProductHash);
+window.addEventListener('hashchange', handleProductHash);
 </script>
 </body>
 </html>

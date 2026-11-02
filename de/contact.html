@@ -695,24 +695,47 @@
 <div class="form-container">
 <h3 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #333; margin-bottom: 25px;">Senden Sie uns eine Nachricht</h3>
 <form action="https://formspree.io/f/xeoyyrvj" id="contactForm" method="POST">
+<input id="productInterest" name="product_interest" type="hidden" value=""/>
 <div class="form-grid">
 <div>
-<label class="form-label">Name</label>
-<input class="form-input" name="name" required="" type="text"/>
+<label class="form-label" for="contactName">Name <span style="color: #dc3545;">*</span></label>
+<input autocomplete="name" class="form-input" id="contactName" name="name" required="" type="text"/>
 </div>
 <div>
-<label class="form-label">E-Mail</label>
-<input class="form-input" name="email" required="" type="email"/>
+<label class="form-label" for="contactEmail">E-Mail <span style="color: #dc3545;">*</span></label>
+<input autocomplete="email" class="form-input" id="contactEmail" name="email" required="" type="email"/>
+</div>
+</div>
+<div class="form-grid">
+<div>
+<label class="form-label" for="contactCompany">Firmenname <span style="color: #dc3545;">*</span></label>
+<input autocomplete="organization" class="form-input" id="contactCompany" name="company" required="" type="text"/>
+</div>
+<div>
+<label class="form-label" for="contactPhone">Telefon / WhatsApp<span style="color: #888; font-weight: 400;"> (optional)</span></label>
+<input autocomplete="tel" class="form-input" id="contactPhone" name="phone" type="tel"/>
+</div>
+</div>
+<div class="form-grid">
+<div>
+<label class="form-label" for="contactQuantity">Geschätzte Jahresmenge<span style="color: #888; font-weight: 400;"> (optional)</span></label>
+<input class="form-input" id="contactQuantity" name="annual_quantity" type="text"/>
+</div>
+<div>
+<label class="form-label" for="contactDrawingLink">Download-Link zur Zeichnung<span style="color: #888; font-weight: 400;"> (optional)</span></label>
+<input class="form-input" id="contactDrawingLink" name="drawing_link" placeholder="https://..." type="url"/>
+<small style="display: block; margin-top: 6px; font-size: 12px; color: #666; line-height: 1.4;">Links zu Google Drive / Dropbox / WeTransfer sind willkommen (STEP / DWG / PDF).</small>
 </div>
 </div>
 <div class="form-group">
-<label class="form-label">Betreff</label>
-<input class="form-input" name="subject" required="" type="text"/>
+<label class="form-label" for="contactSubject">Betreff <span style="color: #dc3545;">*</span></label>
+<input class="form-input" id="contactSubject" name="subject" required="" type="text"/>
 </div>
 <div class="form-group">
-<label class="form-label">Nachricht</label>
-<textarea class="form-textarea" name="message" required="" rows="4"></textarea>
+<label class="form-label" for="contactMessage">Nachricht <span style="color: #dc3545;">*</span></label>
+<textarea class="form-textarea" id="contactMessage" name="message" required="" rows="5"></textarea>
 </div>
+<p style="font-size: 13px; color: #555; margin: -5px 0 20px 0; line-height: 1.5;">Bei größeren Dateien können Sie Ihre Zeichnungen auch direkt per E-Mail an <a href="mailto:YS@yehsheng.com" style="color: #002FA7; font-weight: 500;">YS@yehsheng.com</a> senden.</p>
 <button class="submit-btn" id="submitBtn" type="submit">Nachricht senden</button>
 <p id="formStatus" style="margin-top: 15px; text-align: center; font-weight: 500; display: none;"></p>
 </form>
@@ -782,6 +805,36 @@
             const menu = document.getElementById('mobileMenu');
             menu.classList.toggle('active');
         }
+
+        // Pre-fill RFQ fields from ?product= query parameter (whitelist only)
+        document.addEventListener("DOMContentLoaded", function () {
+            const productMap = {
+                rotors: "Gerotor-Innen- & Außenrotoren",
+                structural: "Kundenspezifische Strukturteile",
+                shock: "Stoßdämpfer-Komponenten",
+                drone: "Drohnen- & UAV-Komponenten",
+                industrial: "Industrie- & Nähmaschinenteile",
+                stainless: "Edelstahl-Sinterteile",
+                gears: "Präzisions-Sinterzahnräder"
+            };
+            const params = new URLSearchParams(window.location.search);
+            const productKey = params.get("product");
+            if (productKey && Object.prototype.hasOwnProperty.call(productMap, productKey)) {
+                const productName = productMap[productKey];
+                const hiddenInput = document.getElementById("productInterest");
+                const subjectInput = document.getElementById("contactSubject");
+                const messageInput = document.getElementById("contactMessage");
+                if (hiddenInput) {
+                    hiddenInput.value = productKey;
+                }
+                if (subjectInput && !subjectInput.value.trim()) {
+                    subjectInput.value = "Anfrage: " + productName;
+                }
+                if (messageInput && !messageInput.value.trim()) {
+                    messageInput.value = "Ich möchte ein Angebot für " + productName + " anfordern.\n\nBauteilbezeichnung / Zeichnungsnr.:\nWerkstoff (falls bekannt):\nGeschätzte Jahresmenge:\nGewünschter Liefertermin:\n";
+                }
+            }
+        });
 
         const form = document.getElementById("contactForm");
 

@@ -700,24 +700,47 @@
 <div class="form-container">
 <h3 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #333; margin-bottom: 25px;">发送讯息</h3>
 <form action="https://formspree.io/f/xeoyyrvj" id="contactForm" method="POST">
+<input id="productInterest" name="product_interest" type="hidden" value=""/>
 <div class="form-grid">
 <div>
-<label class="form-label">姓名</label>
-<input class="form-input" name="name" required="" type="text"/>
+<label class="form-label" for="contactName">姓名 <span style="color: #dc3545;">*</span></label>
+<input autocomplete="name" class="form-input" id="contactName" name="name" required="" type="text"/>
 </div>
 <div>
-<label class="form-label">电子邮件</label>
-<input class="form-input" name="email" required="" type="email"/>
+<label class="form-label" for="contactEmail">电子邮件 <span style="color: #dc3545;">*</span></label>
+<input autocomplete="email" class="form-input" id="contactEmail" name="email" required="" type="email"/>
+</div>
+</div>
+<div class="form-grid">
+<div>
+<label class="form-label" for="contactCompany">公司名称 <span style="color: #dc3545;">*</span></label>
+<input autocomplete="organization" class="form-input" id="contactCompany" name="company" required="" type="text"/>
+</div>
+<div>
+<label class="form-label" for="contactPhone">电话 / WhatsApp<span style="color: #888; font-weight: 400;">（选填）</span></label>
+<input autocomplete="tel" class="form-input" id="contactPhone" name="phone" type="tel"/>
+</div>
+</div>
+<div class="form-grid">
+<div>
+<label class="form-label" for="contactQuantity">预估年需求量<span style="color: #888; font-weight: 400;">（选填）</span></label>
+<input class="form-input" id="contactQuantity" name="annual_quantity" type="text"/>
+</div>
+<div>
+<label class="form-label" for="contactDrawingLink">图纸下载链接<span style="color: #888; font-weight: 400;">（选填）</span></label>
+<input class="form-input" id="contactDrawingLink" name="drawing_link" placeholder="https://..." type="url"/>
+<small style="display: block; margin-top: 6px; font-size: 12px; color: #666; line-height: 1.4;">可提供 Google Drive / Dropbox / WeTransfer 链接（STEP / DWG / PDF）。</small>
 </div>
 </div>
 <div class="form-group">
-<label class="form-label">主旨</label>
-<input class="form-input" name="subject" required="" type="text"/>
+<label class="form-label" for="contactSubject">主旨 <span style="color: #dc3545;">*</span></label>
+<input class="form-input" id="contactSubject" name="subject" required="" type="text"/>
 </div>
 <div class="form-group">
-<label class="form-label">讯息</label>
-<textarea class="form-textarea" name="message" required="" rows="4"></textarea>
+<label class="form-label" for="contactMessage">讯息 <span style="color: #dc3545;">*</span></label>
+<textarea class="form-textarea" id="contactMessage" name="message" required="" rows="5"></textarea>
 </div>
+<p style="font-size: 13px; color: #555; margin: -5px 0 20px 0; line-height: 1.5;">文件较大时，也可直接将图纸发送至 <a href="mailto:YS@yehsheng.com" style="color: #002FA7; font-weight: 500;">YS@yehsheng.com</a>。</p>
 <button class="submit-btn" id="submitBtn" type="submit">发送讯息</button>
 <p id="formStatus" style="margin-top: 15px; text-align: center; font-weight: 500; display: none;"></p>
 </form>
@@ -788,6 +811,36 @@
             const menu = document.getElementById('mobileMenu');
             menu.classList.toggle('active');
         }
+
+        // Pre-fill RFQ fields from ?product= query parameter (whitelist only)
+        document.addEventListener("DOMContentLoaded", function () {
+            const productMap = {
+                rotors: "Gerotor 内外转子",
+                structural: "定制化结构零件",
+                shock: "避震器零件",
+                drone: "无人机与 UAV 零组件",
+                industrial: "工业与缝纫机零件",
+                stainless: "不锈钢零件",
+                gears: "精密烧结齿轮"
+            };
+            const params = new URLSearchParams(window.location.search);
+            const productKey = params.get("product");
+            if (productKey && Object.prototype.hasOwnProperty.call(productMap, productKey)) {
+                const productName = productMap[productKey];
+                const hiddenInput = document.getElementById("productInterest");
+                const subjectInput = document.getElementById("contactSubject");
+                const messageInput = document.getElementById("contactMessage");
+                if (hiddenInput) {
+                    hiddenInput.value = productKey;
+                }
+                if (subjectInput && !subjectInput.value.trim()) {
+                    subjectInput.value = "询价：" + productName;
+                }
+                if (messageInput && !messageInput.value.trim()) {
+                    messageInput.value = "我想咨询“" + productName + "”的报价。\n\n零件名称／图号：\n材质（如已知）：\n预估年需求量：\n期望交期：\n";
+                }
+            }
+        });
 
         const form = document.getElementById("contactForm");
 

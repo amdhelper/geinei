@@ -695,24 +695,47 @@
 <div class="form-container">
 <h3 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #333; margin-bottom: 25px;">メッセージを送信</h3>
 <form action="https://formspree.io/f/xeoyyrvj" id="contactForm" method="POST">
+<input id="productInterest" name="product_interest" type="hidden" value=""/>
 <div class="form-grid">
 <div>
-<label class="form-label">お名前</label>
-<input class="form-input" name="name" required="" type="text"/>
+<label class="form-label" for="contactName">お名前 <span style="color: #dc3545;">*</span></label>
+<input autocomplete="name" class="form-input" id="contactName" name="name" required="" type="text"/>
 </div>
 <div>
-<label class="form-label">メール</label>
-<input class="form-input" name="email" required="" type="email"/>
+<label class="form-label" for="contactEmail">メール <span style="color: #dc3545;">*</span></label>
+<input autocomplete="email" class="form-input" id="contactEmail" name="email" required="" type="email"/>
+</div>
+</div>
+<div class="form-grid">
+<div>
+<label class="form-label" for="contactCompany">会社名 <span style="color: #dc3545;">*</span></label>
+<input autocomplete="organization" class="form-input" id="contactCompany" name="company" required="" type="text"/>
+</div>
+<div>
+<label class="form-label" for="contactPhone">電話 / WhatsApp<span style="color: #888; font-weight: 400;">（任意）</span></label>
+<input autocomplete="tel" class="form-input" id="contactPhone" name="phone" type="tel"/>
+</div>
+</div>
+<div class="form-grid">
+<div>
+<label class="form-label" for="contactQuantity">想定年間数量<span style="color: #888; font-weight: 400;">（任意）</span></label>
+<input class="form-input" id="contactQuantity" name="annual_quantity" type="text"/>
+</div>
+<div>
+<label class="form-label" for="contactDrawingLink">図面ダウンロードリンク<span style="color: #888; font-weight: 400;">（任意）</span></label>
+<input class="form-input" id="contactDrawingLink" name="drawing_link" placeholder="https://..." type="url"/>
+<small style="display: block; margin-top: 6px; font-size: 12px; color: #666; line-height: 1.4;">Google Drive / Dropbox / WeTransfer などのリンクをご利用いただけます（STEP / DWG / PDF）。</small>
 </div>
 </div>
 <div class="form-group">
-<label class="form-label">件名</label>
-<input class="form-input" name="subject" required="" type="text"/>
+<label class="form-label" for="contactSubject">件名 <span style="color: #dc3545;">*</span></label>
+<input class="form-input" id="contactSubject" name="subject" required="" type="text"/>
 </div>
 <div class="form-group">
-<label class="form-label">メッセージ</label>
-<textarea class="form-textarea" name="message" required="" rows="4"></textarea>
+<label class="form-label" for="contactMessage">メッセージ <span style="color: #dc3545;">*</span></label>
+<textarea class="form-textarea" id="contactMessage" name="message" required="" rows="5"></textarea>
 </div>
+<p style="font-size: 13px; color: #555; margin: -5px 0 20px 0; line-height: 1.5;">ファイルサイズが大きい場合は、図面を <a href="mailto:YS@yehsheng.com" style="color: #002FA7; font-weight: 500;">YS@yehsheng.com</a> まで直接メールでお送りいただくことも可能です。</p>
 <button class="submit-btn" id="submitBtn" type="submit">メッセージを送信</button>
 <p id="formStatus" style="margin-top: 15px; text-align: center; font-weight: 500; display: none;"></p>
 </form>
@@ -781,6 +804,36 @@
             const menu = document.getElementById('mobileMenu');
             menu.classList.toggle('active');
         }
+
+        // Pre-fill RFQ fields from ?product= query parameter (whitelist only)
+        document.addEventListener("DOMContentLoaded", function () {
+            const productMap = {
+                rotors: "ジェロータ内外ロータ",
+                structural: "カスタム構造部品",
+                shock: "ショックアブソーバー部品",
+                drone: "ドローン＆UAV部品",
+                industrial: "産業機械＆ミシン部品",
+                stainless: "ステンレス鋼部品",
+                gears: "精密焼結ギア"
+            };
+            const params = new URLSearchParams(window.location.search);
+            const productKey = params.get("product");
+            if (productKey && Object.prototype.hasOwnProperty.call(productMap, productKey)) {
+                const productName = productMap[productKey];
+                const hiddenInput = document.getElementById("productInterest");
+                const subjectInput = document.getElementById("contactSubject");
+                const messageInput = document.getElementById("contactMessage");
+                if (hiddenInput) {
+                    hiddenInput.value = productKey;
+                }
+                if (subjectInput && !subjectInput.value.trim()) {
+                    subjectInput.value = "見積依頼：" + productName;
+                }
+                if (messageInput && !messageInput.value.trim()) {
+                    messageInput.value = "「" + productName + "」の見積もりを依頼したく存じます。\n\n部品名／図面番号：\n材質（わかる場合）：\n想定年間数量：\n希望納期：\n";
+                }
+            }
+        });
 
         const form = document.getElementById("contactForm");
 

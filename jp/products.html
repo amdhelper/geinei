@@ -44,104 +44,6 @@
             overflow-x: hidden;
         }
 
-        /* Modal Styles */
-        .modal-overlay {
-            display: none;
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 12px;
-            max-width: 800px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            position: relative;
-            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-            animation: modalFadeIn 0.3s ease;
-        }
-
-        @keyframes modalFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            font-size: 28px;
-            color: #555;
-            cursor: pointer;
-            z-index: 10;
-            line-height: 1;
-        }
-
-        .modal-close:hover {
-            color: #000;
-        }
-
-        .modal-body {
-            padding: 40px;
-        }
-
-        .modal-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        @media (max-width: 768px) {
-            .modal-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .modal-body {
-                padding: 25px;
-            }
-        }
-
-        .spec-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 20px;
-        }
-
-        .spec-table th,
-        .spec-table td {
-            padding: 12px;
-            border-bottom: 1px solid #eee;
-            text-align: left;
-            font-size: 14px;
-        }
-
-        .spec-table th {
-            color: #002FA7;
-            font-weight: 600;
-            width: 40%;
-        }
-
-        .spec-table td {
-            color: #555;
-        }
-
         a {
             text-decoration: none;
             color: inherit;
@@ -888,7 +790,7 @@
 <h3 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; margin-bottom: 15px;">
                     ロボット用ギアシステム</h3>
 <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">ロボット関節、アクチュエーター、サーボモーター向けの高精度遊星歯車セットと自己潤滑ブロンズブッシュ。</p>
-<a href="gears.html" style="color: #996B1D; font-weight: 600; font-size: 14px;">ギア製品を見る →</a>
+<a href="gears.html#robotics" style="color: #996B1D; font-weight: 600; font-size: 14px;">ロボット向けギアの選択肢を見る →</a>
 </div>
 </div>
 </div>
@@ -989,11 +891,13 @@
 <p style="color: #555; font-size: 16px; max-width: 600px; margin: 0 auto 50px auto; line-height: 1.6;">
             技術設計から精密焼結部品まで、3つの簡単なステップで進められます。
         </p>
-<div class="flex-col-mobile" style="display: flex; justify-content: space-between; gap: 30px; margin-bottom: 50px;"><div style="flex: 1; padding: 30px; background: #f8f9fa; border-radius: 8px; border-bottom: 3px solid #002FA7;">
+<div class="flex-col-mobile" style="display: flex; justify-content: space-between; gap: 30px; margin-bottom: 50px;">
+<!-- TODO: 若 Formspree 升級支援檔案上傳，改回上傳描述並在 contact.html 加 <input type="file"> -->
+<div style="flex: 1; padding: 30px; background: #f8f9fa; border-radius: 8px; border-bottom: 3px solid #002FA7;">
 <div style="font-size: 40px; margin-bottom: 15px; color: #002FA7;">1️⃣</div>
 <h3 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 20px; color: #1a1a1a; margin-bottom: 10px;">図面の提出 (PDF / STEP / DWG)</h3>
 <p style="color: #555; font-size: 14px; line-height: 1.6; margin: 0;">
-                    2D/3D CAD図面(STEP、DWG、PDF)を、安全な <a href="contact.html" style="color: #996B1D; font-weight: 600;">お問い合わせページ</a> からアップロードいただくか、次のアドレスまで直接メールでお送りください: <a href="mailto:YS@yehsheng.com" style="color: #002FA7; font-weight: 600;">YS@yehsheng.com</a>.
+                    2D/3D図面（STEP、DWG、PDF）を <a href="mailto:YS@yehsheng.com" style="color: #002FA7; font-weight: 600;">YS@yehsheng.com</a> 宛にメールでお送りいただくか、<a href="contact.html" style="color: #996B1D; font-weight: 600;">お問い合わせフォーム</a>からダウンロードリンクをご共有ください。
                 </p>
 </div><div style="flex: 1; padding: 30px; background: #f8f9fa; border-radius: 8px; border-bottom: 3px solid #C5A059;">
 <div style="font-size: 40px; margin-bottom: 15px; color: #C5A059;">2️⃣</div>
@@ -1067,179 +971,6 @@
 </div>
 </div>
 </footer>
-<!-- Modal Container -->
-<div class="modal-overlay" id="productModal" onclick="closeModal(event)">
-<div class="modal-content" onclick="event.stopPropagation()">
-<span class="modal-close" onclick="closeModal()">×</span>
-<div class="modal-body" id="modalBody">
-<!-- Content will be injected here -->
-</div>
-</div>
-</div>
-<script>
-        function toggleMenu() {
-            var menu = document.getElementById('mobileMenu');
-            if (menu.style.display === 'flex') {
-                menu.style.display = 'none';
-            } else {
-                menu.style.display = 'flex';
-            }
-        }
-
-        // Product Data
-        const productData = {
-            gears: {
-                title: "Precision Gears",
-                images: ["images/precision_gears_transparent.png", "images/gear_assembly.jpg"],
-                description: "Our core competency lies in manufacturing high-precision sintered gears. From spur gears to helical and bevel gears, we deliver AGMA Class 8-9 quality directly from the sintering furnace.",
-                specs: [
-                    { label: "Material", value: "Iron-Copper-Carbon (FC-0208), Nickel Steel (FN-0205)" },
-                    { label: "Density", value: "6.8 - 7.0 g/cm³" },
-                    { label: "Hardness", value: "Sintered: HRB < 60 | Heat Treated: HRC 40 | Steam Treated: HRB ≥ 65 (Varies by powder composition)" },
-                    { label: "Accuracy", value: "JIS Grade 4-5" },
-                    { label: "Tolerance", value: "+/- 0.01mm" },
-                    { label: "Applications", value: "Automotive transmission, Power tools, Home appliances" }
-                ]
-            },
-            rotors: {
-                title: "Oil Pump Rotors (Gerotor)",
-                image: "images/InnerandOuterRotor_optimized.png",
-                description: "Yeh Sheng specializes in manufacturing high-precision Gerotor sets (Generated Rotors). Our PM process is ideal for producing these complex trochoidal profiles, ensuring perfect meshing between the inner and outer rotors for maximum volumetric efficiency and minimal noise.",
-                specs: [
-                    { label: "Type", value: "Gerotor (Inner & Outer Rotor Set)" },
-                    { label: "Material", value: "Iron-Copper-Carbon (FC-0208)" },
-                    { label: "Density", value: "6.6 - 7.0 g/cm³" },
-                    { label: "Hardness", value: "Sintered: HRB < 60 | Heat Treated: HRC 40 | Steam Treated: HRB ≥ 65 (Varies by powder composition)" },
-                    { label: "Tolerance", value: "+/- 0.01mm" },
-                    { label: "Applications", value: "Engine oil pumps, Transmission oil pumps, Fuel pumps" }
-                ]
-            },
-            structural: {
-                title: "Structural Parts",
-                image: "images/ComputerandOtherParts_refined.png",
-                description: "We produce complex structural components that replace castings and machined parts. Our net-shape capability allows for intricate geometries like holes, slots, and steps to be formed directly, minimizing secondary operations.",
-                specs: [
-                    { label: "Material", value: "Iron-Carbon, Copper-Steel, Stainless Steel" },
-                    { label: "Density", value: "6.4 - 7.1 g/cm³" },
-                    { label: "Surface Finish", value: "Ra 1.6 - 3.2 µm" },
-                    { label: "Plating", value: "Zinc, Nickel, Black Oxide available" },
-                    { label: "Tolerance", value: "+/- 0.01mm" },
-                    { label: "Applications", value: "Lock mechanisms, Shock absorbers, Office equipment" }
-                ]
-            },
-            stainless: {
-                title: "Stainless Steel Parts",
-                images: ["images/stainless_parts_v3.png", "images/water_meter_assembly_v4.png"],
-                description: "Designed for harsh environments, our stainless steel PM parts offer excellent corrosion resistance and mechanical strength. Ideal for medical devices, food processing, and marine applications.",
-                specs: [
-                    { label: "Material", value: "SS304, SS316, SS410, 17-4PH" },
-                    { label: "Density", value: "6.5 - 7.0 g/cm³" },
-
-                    { label: "Process", value: "High-temperature sintering in Hydrogen/Nitrogen atmosphere" },
-                    { label: "Tolerance", value: "+/- 0.01mm" },
-                    { label: "Applications", value: "Medical instruments, Food machinery, Marine hardware" }
-                ]
-            },
-            robotics: {
-                title: "Robotics & Automation",
-                image: "images/robotics_wireframe_white.jpg",
-                description: "Precision components for the next generation of automation. We provide lightweight, high-strength planetary gear sets and joints for robotic arms, as well as self-lubricating bushings for maintenance-free operation.",
-                specs: [
-                    { label: "Material", value: "High-strength Alloy Steel, Bronze" },
-                    { label: "Features", value: "Self-lubricating, Low friction coefficient" },
-                    { label: "Precision", value: "Micro-gear capability module < 0.5" },
-                    { label: "Tolerance", value: "+/- 0.01mm" },
-                    { label: "Applications", value: "Robotic joints, Servo motors, Linear actuators" }
-                ]
-            },
-            drone: {
-                title: "Drone & UAV Components",
-                image: "images/drone_wireframe_white.jpg",
-                description: "Our lightweight PM solutions are critical for UAV performance. We manufacture motor housings, propeller adapters, and camera gimbal parts that balance strength with weight reduction.",
-                specs: [
-                    { label: "Material", value: "Aluminum Alloys, Titanium Alloys" },
-                    { label: "Weight Reduction", value: "Up to 30% lighter than machined equivalents" },
-                    { label: "Strength", value: "High fatigue resistance for dynamic loads" },
-                    { label: "Tolerance", value: "+/- 0.01mm" },
-                    { label: "Applications", value: "Drone motors, Gimbal systems, Landing gear mechanisms" }
-                ]
-            },
-            shock: {
-                title: "Shock Absorber Parts",
-                image: "images/shock_absorber_optimized.png",
-                description: "Yeh Sheng manufactures critical suspension components including pistons, rod guides, and base valves. These parts are engineered for high durability and precise fitment in automotive and motorcycle suspension systems.",
-                specs: [
-                    { label: "Material", value: "Iron-Carbon (FC-0205, FC-0208)" },
-                    { label: "Density", value: "6.4 - 6.8 g/cm³ (Controlled Porosity)" },
-                    { label: "Surface Treatment", value: "None (As Sintered)" },
-                    { label: "Wear Resistance", value: "High hardness for sliding contact" },
-                    { label: "Tolerance", value: "+/- 0.01mm" },
-                    { label: "Applications", value: "Automotive shock absorbers, Motorcycle suspension, Industrial dampers" }
-                ]
-            },
-            industrial: {
-                title: "Industrial & Sewing Parts",
-                image: "images/industrial_sewing_final.png",
-                description: "We produce intricate components for sewing machines and industrial equipment. The PM process allows for complex geometries like cams, levers, and bushings to be formed in a single step, offering significant cost savings over machining.",
-                specs: [
-                    { label: "Material", value: "Iron-Copper, Bronze, Stainless Steel" },
-                    { label: "Precision", value: "Net-shape forming with minimal secondary machining" },
-                    { label: "Features", value: "Complex 3D geometries, Self-lubricating options" },
-                    { label: "Cost Efficiency", value: "High material utilization (>95%)" },
-                    { label: "Tolerance", value: "+/- 0.01mm" },
-                    { label: "Applications", value: "Industrial sewing machines, Textile machinery, Power tools" }
-                ]
-            }
-        };
-
-        function openModal(productId) {
-            const data = productData[productId];
-            if (!data) return;
-
-            const modalBody = document.getElementById('modalBody');
-            const modal = document.getElementById('productModal');
-
-            // Build Specs Table HTML
-            let specsHtml = '<table class="spec-table"><tbody>';
-            data.specs.forEach(spec => {
-                specsHtml += `<tr><th>${spec.label}</th><td>${spec.value}</td></tr>`;
-            });
-            specsHtml += '</tbody></table>';
-
-            // Handle images (single or multiple)
-            let imagesHtml = '';
-            if (data.images && data.images.length > 0) {
-                imagesHtml = data.images.map(imgSrc => `
-                    <img src="${imgSrc}" alt="${data.title}" style="width: 100%; border-radius: 8px; object-fit: contain; max-height: 300px; margin-bottom: 10px; background-color: #f8f9fa; padding: 10px;" loading="lazy">
-                `).join('');
-            } else {
-                imagesHtml = `<img src="${data.image}" alt="${data.title}" style="width: 100%; border-radius: 8px; object-fit: contain; max-height: 300px; background-color: #f8f9fa; padding: 10px;" loading="lazy">`;
-            }
-
-            // Inject Content
-            modalBody.innerHTML = `
-                <div class="modal-grid">
-                    <div style="display: flex; flex-direction: column; gap: 15px;">
-                        ${imagesHtml}
-                    </div>
-                    <div>
-                        <h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; color: #1a1a1a; margin-top: 0; margin-bottom: 20px;">${data.title}</h2>
-                        <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">${data.description}</p>
-                        ${specsHtml}
-                    </div>
-                </div>
-            `;
-
-            modal.style.display = 'flex';
-            document.body.style.overflow = 'hidden'; // Prevent background scrolling
-        }
-
-        function closeModal(event) {
-            if (event && event.target !== event.currentTarget) return;
-            document.getElementById('productModal').style.display = 'none';
-            document.body.style.overflow = 'auto'; // Restore scrolling
-        }
-    </script>
 <script>
         function googleTranslateElementInit() {
             new google.translate.TranslateElement({
@@ -1460,44 +1191,9 @@ function closeFloatingCTA(e) {
         }
     }
 </script>
-<script id="category-filter-script">
-function filterCategory(cat, btn) {
-    const pills = document.querySelectorAll('.category-pill');
-    pills.forEach(p => {
-        p.classList.remove('active');
-        p.setAttribute('aria-selected', 'false');
-    });
-    if (btn) {
-        btn.classList.add('active');
-        btn.setAttribute('aria-selected', 'true');
-    }
-
-    const cards = document.querySelectorAll('.product-card-item, .app-card-item, .resource-card-item, .industry-card-3d, .case-card-link');
-    cards.forEach(card => {
-        const itemCat = card.getAttribute('data-category');
-        if (!itemCat) return;
-        if (cat === 'all' || itemCat === cat) {
-            card.style.display = card.tagName === 'A' ? 'block' : 'flex';
-            if (card.classList.contains('industry-card-3d')) card.style.display = 'block';
-            card.style.opacity = '1';
-        } else {
-            card.style.display = 'none';
-        }
-    });
-}
-
-window.addEventListener('DOMContentLoaded', () => {
-    let hash = window.location.hash.replace('#', '').replace('-section', '');
-    if (hash) {
-        const targetBtn = document.querySelector(`.category-pill[data-target="${hash}"]`);
-        if (targetBtn) {
-            filterCategory(hash, targetBtn);
-        }
-    }
-});
-</script>
 <script id="products-filter-script">
 function filterCategory(cat, btn) {
+    // update pill buttons
     const pills = document.querySelectorAll('.category-pill');
     pills.forEach(p => {
         p.classList.remove('active');
@@ -1508,17 +1204,73 @@ function filterCategory(cat, btn) {
         btn.setAttribute('aria-selected', 'true');
     }
 
+    // filter category sections (#gears-section, #rotors-section, #structural-section, #stainless-section)
+    const sectionMap = {
+        'gears': 'gears-section',
+        'oil-pump': 'rotors-section',
+        'structural': 'structural-section',
+        'stainless': 'stainless-section'
+    };
+    Object.keys(sectionMap).forEach(key => {
+        const sec = document.getElementById(sectionMap[key]);
+        if (sec) {
+            sec.style.display = (cat === 'all' || cat === key) ? 'block' : 'none';
+        }
+    });
+
+    // filter card grid
     const cards = document.querySelectorAll('.product-card-item');
     cards.forEach(card => {
         const itemCat = card.getAttribute('data-category');
         if (cat === 'all' || itemCat === cat) {
-            card.style.display = '';
+            card.style.display = 'flex';
             card.style.opacity = '1';
         } else {
             card.style.display = 'none';
         }
     });
 }
+
+// Auto filter and scroll on page load or hashchange
+function handleProductHash() {
+    const hash = window.location.hash;
+    if (!hash) return;
+
+    const hashMap = {
+        '#rotors-section': 'oil-pump',
+        '#structural-section': 'structural',
+        '#stainless-section': 'stainless'
+    };
+    const targetCat = hashMap[hash];
+    if (!targetCat) return;
+
+    const drawer = document.getElementById('mobileMenu');
+    if (drawer && drawer.style.display === 'flex') {
+        drawer.style.display = 'none';
+        const mBtn = document.querySelector('.mobile-menu-btn');
+        if (mBtn) mBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    const pills = Array.from(document.querySelectorAll('.category-pill'));
+    const targetBtn = pills.find(btn => (btn.getAttribute('onclick') || '').includes("'" + targetCat + "'"));
+    if (targetBtn) {
+        filterCategory(targetCat, targetBtn);
+    }
+
+    const targetSec = document.querySelector(hash) || document.getElementById('product-cards-grid');
+    if (targetSec) {
+        const nav = document.querySelector('.main-nav');
+        const navHeight = nav ? nav.offsetHeight : 0;
+        const targetTop = targetSec.getBoundingClientRect().top + window.pageYOffset - navHeight - 20;
+        window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: 'smooth'
+        });
+    }
+}
+
+window.addEventListener('DOMContentLoaded', handleProductHash);
+window.addEventListener('hashchange', handleProductHash);
 </script>
 </body>
 </html>
