@@ -87,7 +87,12 @@
             }
 
             h1 {
-                font-size: 32px !important;
+                font-size: clamp(26px, 7.5vw, 32px) !important;
+                line-height: 1.2 !important;
+            }
+
+            h2 {
+                font-size: clamp(24px, 6.5vw, 32px) !important;
             }
         }
 
@@ -209,8 +214,8 @@
 <link href="https://yehsheng.com/about.html" hreflang="x-default" rel="alternate"/>
 <link href="https://yehsheng.com/de/about.html" hreflang="de" rel="alternate"/>
 <link href="https://yehsheng.com/jp/about.html" hreflang="ja" rel="alternate"/>
-<link href="https://yehsheng.com/zh/about.html" hreflang="zh-Hant" rel="alternate"/>
-<link href="https://yehsheng.com/zh-cn/about.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://yehsheng.com/zh/about.html" hreflang="zh-TW" rel="alternate"/>
+<link href="https://yehsheng.com/zh-cn/about.html" hreflang="zh-CN" rel="alternate"/>
 <style id="mega-menu-custom-styles">
     /* Mega Menu Custom Styles */
     .mega-menu-panel {
@@ -286,7 +291,26 @@
         margin-bottom: 25px;
     }
 </style>
-<link href="https://yehsheng.com/de/about.html" rel="canonical"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://yehsheng.com/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Über uns",
+      "item": "https://yehsheng.com/de/about.html"
+    }
+  ]
+}
+</script>
 </link></link></link></head>
 <body>
 <!-- Top Bar (Klein Blue #002FA7) -->
@@ -318,7 +342,7 @@
 <nav aria-label="Hauptnavigation" class="main-nav" role="navigation" style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000;">
 <div class="container" style="padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: relative;">
 <!-- Logo -->
-<a aria-label="Yeh Sheng Startseite" href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+<a aria-label="Yeh Sheng Startseite" href="/de/" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
 <img alt="Yeh Sheng Powder Parts Ind. Co. Ltd." height="40" src="../images/logo.png" style="height: 40px; width: auto;" width="49"/>
 <div style="display: flex; flex-direction: column;">
 <span style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 700; color: #111; line-height: 1.2;">Yeh Sheng Powder Parts Ind. Co. Ltd.</span>
@@ -522,7 +546,7 @@
 <section role="main" style="padding: 80px 0; background: white;">
 <div class="container">
 <div style="max-width: 900px; margin: 0 auto;">
-<h1 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 42px; font-weight: 400; color: #1a1a1a; margin-bottom: 30px; text-align: center;">Über uns - Professioneller Pulvermetallurgie-Hersteller</h1>
+<h1 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 42px; font-weight: 400; color: #1a1a1a; margin-bottom: 30px; text-align: center; overflow-wrap: break-word; hyphens: auto;">Über uns - Professioneller Pulvermetallurgie-Hersteller</h1>
 <p style="font-family: 'Inter', sans-serif; font-size: 18px; color: #555; line-height: 1.8; margin-bottom: 50px; text-align: left;">
                     Die Zusammenarbeit mit Yeh Sheng Powder Parts gleicht der Partnerschaft mit einem erfahrenen Entwicklungspartner. Seit 1984 haben wir
                     uns von einem spezialisierten Fertigungsbetrieb zu einem führenden internationalen Hersteller für Pulvermetallurgie (PM)
@@ -531,7 +555,7 @@
                 </p>
 <!-- Robotics & Drones -->
 <div style="margin-bottom: 60px;">
-<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; font-weight: 500; color: #002FA7; margin-bottom: 25px; border-bottom: 2px solid #C5A059; padding-bottom: 10px; display: inline-block;">
+<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; font-weight: 500; color: #002FA7; margin-bottom: 25px; border-bottom: 2px solid #C5A059; padding-bottom: 10px; display: inline-block; overflow-wrap: break-word; hyphens: auto;">
                         Fortschrittliche Komponenten für Robotik <span style="font-family: 'Inter', 'Arial', sans-serif;">&amp;</span> Drohnen
                     </h2>
 <p style="font-size: 16px; color: #555; margin-bottom: 30px; line-height: 1.8;">
@@ -580,7 +604,7 @@
 </div>
 <!-- Gear Solutions -->
 <div style="margin-bottom: 60px;">
-<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; font-weight: 500; color: #002FA7; margin-bottom: 25px; border-bottom: 2px solid #C5A059; padding-bottom: 10px; display: inline-block;">
+<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; font-weight: 500; color: #002FA7; margin-bottom: 25px; border-bottom: 2px solid #C5A059; padding-bottom: 10px; display: inline-block; overflow-wrap: break-word; hyphens: auto;">
                         Hocheffiziente Zahnrad- <span style="font-family: 'Inter', 'Arial', sans-serif;">&amp;</span> Getriebelösungen
                     </h2>
 <p style="font-size: 16px; color: #555; margin-bottom: 20px; line-height: 1.8;">
@@ -630,7 +654,7 @@
 </div>
 <!-- Philosophy -->
 <div>
-<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; font-weight: 500; color: #002FA7; margin-bottom: 25px; border-bottom: 2px solid #C5A059; padding-bottom: 10px; display: inline-block;">
+<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; font-weight: 500; color: #002FA7; margin-bottom: 25px; border-bottom: 2px solid #C5A059; padding-bottom: 10px; display: inline-block; overflow-wrap: break-word; hyphens: auto;">
                         Unsere Philosophie: Kontinuierliche Verbesserung
                     </h2>
 <p style="font-size: 16px; color: #555; line-height: 1.8; margin-bottom: 20px;">
@@ -687,7 +711,7 @@
 </div>
 </div>
 <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© 2026 Yeh Sheng Powder Parts Ind. Co. Ltd. Alle Rechte vorbehalten.</p>
+<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© <span class="current-year">2026</span> Yeh Sheng Powder Parts Ind. Co. Ltd. Alle Rechte vorbehalten.</p>
 
 <div style="display: flex; gap: 20px;">
 <a href="privacy-policy.html" style="color: #e0e0e0; font-size: 13px;">Datenschutzerklärung</a>
@@ -695,6 +719,7 @@
 </div>
 </div>
 </div>
+<script>document.querySelectorAll('.current-year').forEach(el => el.textContent = new Date().getFullYear());</script>
 </footer>
 <script>
         function googleTranslateElementInit() {

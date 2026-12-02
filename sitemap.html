@@ -39,8 +39,8 @@
 <link href="https://yehsheng.com/sitemap.html" hreflang="x-default" rel="alternate"/>
 <link href="https://yehsheng.com/de/sitemap.html" hreflang="de" rel="alternate"/>
 <link href="https://yehsheng.com/jp/sitemap.html" hreflang="ja" rel="alternate"/>
-<link href="https://yehsheng.com/zh/sitemap.html" hreflang="zh-Hant" rel="alternate"/>
-<link href="https://yehsheng.com/zh-cn/sitemap.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://yehsheng.com/zh/sitemap.html" hreflang="zh-TW" rel="alternate"/>
+<link href="https://yehsheng.com/zh-cn/sitemap.html" hreflang="zh-CN" rel="alternate"/>
 
 <style>
         body {
@@ -370,6 +370,26 @@
         .mobile-menu-drawer { display: none !important; }
     }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://yehsheng.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Site Map",
+      "item": "https://yehsheng.com/sitemap.html"
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <!-- Top Bar (Klein Blue #002FA7) -->
@@ -385,13 +405,13 @@
 <div id="langDropdown" style="display: none; position: absolute; right: 0; top: 100%; margin-top: 5px; background: white; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); min-width: 160px; z-index:10000; overflow: hidden;">
 <a href="sitemap.html" style="display: block; padding: 12px 20px; color: #333; font-size: 14px; border-bottom: 1px solid #eee; font-weight: 600; background: #f8f9fa;">🇺🇸
                         English</a>
-<a href="zh/index.html" style="display: block; padding: 12px 20px; color: #333; font-size: 14px; border-bottom: 1px solid #eee;">🇹🇼
+<a href="/zh/" style="display: block; padding: 12px 20px; color: #333; font-size: 14px; border-bottom: 1px solid #eee;">🇹🇼
                         繁體中文</a>
-<a href="zh-cn/index.html" style="display: block; padding: 12px 20px; color: #333; font-size: 14px; border-bottom: 1px solid #eee;">🇨🇳
+<a href="/zh-cn/" style="display: block; padding: 12px 20px; color: #333; font-size: 14px; border-bottom: 1px solid #eee;">🇨🇳
                         简体中文</a>
-<a href="de/index.html" style="display: block; padding: 12px 20px; color: #333; font-size: 14px; border-bottom: 1px solid #eee;">🇩🇪
+<a href="/de/" style="display: block; padding: 12px 20px; color: #333; font-size: 14px; border-bottom: 1px solid #eee;">🇩🇪
                         Deutsch</a>
-<a href="jp/index.html" style="display: block; padding: 12px 20px; color: #333; font-size: 14px;">🇯🇵 日本語</a>
+<a href="/jp/" style="display: block; padding: 12px 20px; color: #333; font-size: 14px;">🇯🇵 日本語</a>
 </div>
 </div>
 </div>
@@ -401,7 +421,7 @@
 <nav aria-label="Main Navigation" class="main-nav" role="navigation" style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000;">
 <div class="container" style="padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: relative;">
 <!-- Logo -->
-<a aria-label="Yeh Sheng Homepage" href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+<a aria-label="Yeh Sheng Homepage" href="/" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
 <img alt="Yeh Sheng Powder Parts Ind. Co. Ltd." height="40" src="images/logo.png" style="height: 40px; width: auto;" width="49"/>
 <div style="display: flex; flex-direction: column;">
 <span style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 700; color: #111; line-height: 1.2;">Yeh Sheng Powder Parts Ind. Co. Ltd.</span>
@@ -770,7 +790,7 @@
 <h2 class="sitemap-card-title">Company</h2>
 <ul class="sitemap-list">
 <li>
-<a class="sitemap-item-title" href="index.html">Homepage</a>
+<a class="sitemap-item-title" href="/">Homepage</a>
 <p class="sitemap-item-desc">Official website homepage highlighting press-and-sinter powder metallurgy manufacturing services.</p>
 </li>
 <li>
@@ -865,7 +885,7 @@
 </div>
 </div>
 <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© 2026 Yeh Sheng Powder Parts Ind. Co. Ltd. All
+<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© <span class="current-year">2026</span> Yeh Sheng Powder Parts Ind. Co. Ltd. All
                     Rights Reserved.</p>
 <div style="display: flex; gap: 20px;">
 <a href="sitemap.html" style="color: #e0e0e0; font-size: 13px;">Site Map</a>
@@ -874,6 +894,7 @@
 </div>
 </div>
 </div>
+<script>document.querySelectorAll('.current-year').forEach(el => el.textContent = new Date().getFullYear());</script>
 </footer>
 
 <script>

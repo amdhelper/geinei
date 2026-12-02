@@ -143,7 +143,12 @@
             }
 
             h1 {
-                font-size: 36px !important;
+                font-size: clamp(26px, 7.5vw, 36px) !important;
+                line-height: 1.2 !important;
+            }
+
+            h2 {
+                font-size: clamp(20px, 6vw, 24px) !important;
             }
         }
     
@@ -251,8 +256,8 @@
 <link href="https://yehsheng.com/solutions.html" hreflang="x-default" rel="alternate"/>
 <link href="https://yehsheng.com/de/solutions.html" hreflang="de" rel="alternate"/>
 <link href="https://yehsheng.com/jp/solutions.html" hreflang="ja" rel="alternate"/>
-<link href="https://yehsheng.com/zh/solutions.html" hreflang="zh-Hant" rel="alternate"/>
-<link href="https://yehsheng.com/zh-cn/solutions.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://yehsheng.com/zh/solutions.html" hreflang="zh-TW" rel="alternate"/>
+<link href="https://yehsheng.com/zh-cn/solutions.html" hreflang="zh-CN" rel="alternate"/>
 <style id="mega-menu-custom-styles">
     /* Mega Menu Custom Styles */
     .mega-menu-panel {
@@ -328,7 +333,26 @@
         margin-bottom: 25px;
     }
 </style>
-<link href="https://yehsheng.com/de/solutions.html" rel="canonical"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://yehsheng.com/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "OEM-Serviceablauf",
+      "item": "https://yehsheng.com/de/solutions.html"
+    }
+  ]
+}
+</script>
 </link></link></link></head>
 <body>
 <!-- Top Bar (Klein Blue #002FA7) -->
@@ -360,7 +384,7 @@
 <nav aria-label="Hauptnavigation" class="main-nav" role="navigation" style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000;">
 <div class="container" style="padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: relative;">
 <!-- Logo -->
-<a aria-label="Yeh Sheng Startseite" href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+<a aria-label="Yeh Sheng Startseite" href="/de/" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
 <img alt="Yeh Sheng Powder Parts Ind. Co. Ltd." height="40" src="../images/logo.png" style="height: 40px; width: auto;" width="49"/>
 <div style="display: flex; flex-direction: column;">
 <span style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 700; color: #111; line-height: 1.2;">Yeh Sheng Powder Parts Ind. Co. Ltd.</span>
@@ -564,7 +588,7 @@
 <section role="main" style="padding: 80px 0 40px 0; background: #f8f9fa;">
 <div class="container">
 <div style="max-width: 800px; margin: 0 auto; text-align: center;">
-<h1 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 48px; font-weight: 400; color: #1a1a1a; margin-bottom: 20px;">Kundenspezifische Pulvermetallurgie-Lösungen &amp; OEM-Services</h1>
+<h1 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 48px; font-weight: 400; color: #1a1a1a; margin-bottom: 20px; overflow-wrap: break-word; hyphens: auto;">Kundenspezifische Pulvermetallurgie-Lösungen &amp; OEM-Services</h1>
 <p style="font-size: 18px; color: #555; line-height: 1.6;">
                     Vom ersten Konzept bis zur Serienfertigung bietet Yeh Sheng umfassende technische Unterstützung. Unser
                     transparenter Projektablauf stellt sicher, dass Ihr Auftrag termingerecht, im Budgetrahmen und exakt nach Ihren
@@ -578,7 +602,7 @@
 <div class="container">
 <div style="max-width: 900px; margin: 0 auto;"><div class="workflow-step">
 <div class="step-number">01</div>
-<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #002FA7; margin-bottom: 15px;">
+<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #002FA7; margin-bottom: 15px; overflow-wrap: break-word; hyphens: auto;">
                         Anfrage <span style="font-family: 'Inter', 'Arial', sans-serif;">&amp;</span> Anforderungsanalyse
                     </h2>
 <p style="color: #555; line-height: 1.6; margin-bottom: 20px;">
@@ -609,7 +633,7 @@
                     </p>
 </div><div class="workflow-step">
 <div class="step-number">03</div>
-<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #002FA7; margin-bottom: 15px;">
+<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #002FA7; margin-bottom: 15px; overflow-wrap: break-word; hyphens: auto;">
                         Angebotserstellung <span style="font-family: 'Inter', 'Arial', sans-serif;">&amp;</span> Werkzeugentwicklung
                     </h2>
 <p style="color: #555; line-height: 1.6;">
@@ -632,7 +656,7 @@
 <!-- Step 5 -->
 <div class="workflow-step">
 <div class="step-number">05</div>
-<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #002FA7; margin-bottom: 15px;">
+<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 24px; font-weight: 500; color: #002FA7; margin-bottom: 15px; overflow-wrap: break-word; hyphens: auto;">
                         Serienfertigung <span style="font-family: 'Inter', 'Arial', sans-serif;">&amp;</span> Qualitätskontrolle</h2>
 <p style="color: #555; line-height: 1.6;">
                         Unsere nach ISO 9001 zertifizierte Fertigungslinie umfasst das Pressen, Sintern, Kalibrieren sowie alle erforderlichen
@@ -701,7 +725,7 @@
 </div>
 </div>
 <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© 2026 Yeh Sheng Powder Parts Ind. Co. Ltd. Alle
+<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© <span class="current-year">2026</span> Yeh Sheng Powder Parts Ind. Co. Ltd. Alle
                     Rechte vorbehalten.</p>
 <div style="display: flex; gap: 20px;">
 <a href="privacy-policy.html" style="color: #e0e0e0; font-size: 13px;">Datenschutzerklärung</a>
@@ -709,6 +733,7 @@
 </div>
 </div>
 </div>
+<script>document.querySelectorAll('.current-year').forEach(el => el.textContent = new Date().getFullYear());</script>
 </footer>
 <script>
         function toggleMenu() {

@@ -185,7 +185,7 @@
             }
 
             h2 {
-                font-size: 32px !important;
+                font-size: clamp(24px, 6.5vw, 32px) !important;
             }
 
             p {
@@ -291,8 +291,8 @@
 <link href="https://yehsheng.com/products.html" hreflang="x-default" rel="alternate"/>
 <link href="https://yehsheng.com/de/products.html" hreflang="de" rel="alternate"/>
 <link href="https://yehsheng.com/jp/products.html" hreflang="ja" rel="alternate"/>
-<link href="https://yehsheng.com/zh/products.html" hreflang="zh-Hant" rel="alternate"/>
-<link href="https://yehsheng.com/zh-cn/products.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://yehsheng.com/zh/products.html" hreflang="zh-TW" rel="alternate"/>
+<link href="https://yehsheng.com/zh-cn/products.html" hreflang="zh-CN" rel="alternate"/>
 <style id="mega-menu-custom-styles">
     /* Mega Menu Custom Styles */
     .mega-menu-panel {
@@ -422,7 +422,6 @@
         }
     }
 </style>
-<link href="https://yehsheng.com/de/products.html" rel="canonical"/>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -515,6 +514,26 @@
     }
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://yehsheng.com/de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Produkte",
+      "item": "https://yehsheng.com/de/products.html"
+    }
+  ]
+}
+</script>
 </link></link></link></head>
 <body>
 <!-- Top Bar (Klein Blue) -->
@@ -546,7 +565,7 @@
 <nav aria-label="Hauptnavigation" class="main-nav" role="navigation" style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000;">
 <div class="container" style="padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: relative;">
 <!-- Logo -->
-<a aria-label="Yeh Sheng Startseite" href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+<a aria-label="Yeh Sheng Startseite" href="/de/" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
 <img alt="Yeh Sheng Powder Parts Ind. Co. Ltd." height="40" src="../images/logo.png" style="height: 40px; width: auto;" width="49"/>
 <div style="display: flex; flex-direction: column;">
 <span style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 700; color: #111; line-height: 1.2;">Yeh Sheng Powder Parts Ind. Co. Ltd.</span>
@@ -751,7 +770,7 @@
 <!-- Breadcrumb Navigation -->
 <nav aria-label="Breadcrumb" style="margin-bottom: 30px;">
 <ol style="display: flex; list-style: none; padding: 0; margin: 0; font-size: 14px; color: #555;">
-<li><a href="index.html" style="color: #996B1D;">Startseite</a></li>
+<li><a href="/de/" style="color: #996B1D;">Startseite</a></li>
 <li style="margin: 0 10px;">›</li>
 <li style="color: #333; font-weight: 500;">Produkte</li>
 </ol>
@@ -768,7 +787,7 @@
 </p>
 <!-- Category 1: Powder Metallurgy Gears -->
 <div id="gears-section" style="margin-bottom: 60px; padding-top: 20px;">
-<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; color: #002FA7; margin-bottom: 15px; border-bottom: 2px solid #C5A059; padding-bottom: 10px;">
+<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; color: #002FA7; margin-bottom: 15px; border-bottom: 2px solid #C5A059; padding-bottom: 10px; overflow-wrap: break-word; hyphens: auto;">
         Pulvermetallurgische Zahnräder
     </h2>
 <p style="color: #555; line-height: 1.6; margin-bottom: 25px; font-size: 15px;">Kundenspezifische gesinterte Stirnräder, Schrägstirnräder, Kegelräder und Innenzahnräder für Automobil-, Industrie- und Elektrowerkzeuganwendungen.</p>
@@ -801,7 +820,7 @@
 </div>
 <!-- Category 2: Oil Pump Rotors -->
 <div id="rotors-section" style="margin-bottom: 60px; border-top: 1px solid #eee; padding-top: 40px;">
-<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; color: #002FA7; margin-bottom: 15px; border-bottom: 2px solid #C5A059; padding-bottom: 10px;">Ölpumpenrotoren</h2>
+<h2 style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 32px; color: #002FA7; margin-bottom: 15px; border-bottom: 2px solid #C5A059; padding-bottom: 10px; overflow-wrap: break-word; hyphens: auto;">Ölpumpenrotoren</h2>
 <p style="color: #555; line-height: 1.6; margin-bottom: 25px; font-size: 15px;">Präzise Innen- und Außenrotoren für Schmiersysteme von Automobil und Motorrad.</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
 <!-- Card 3: Oil Pump Rotors -->
@@ -963,13 +982,14 @@
 </div>
 </div>
 <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© 2026 Yeh Sheng Powder Parts Ind. Co. Ltd. Alle Rechte vorbehalten.</p>
+<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© <span class="current-year">2026</span> Yeh Sheng Powder Parts Ind. Co. Ltd. Alle Rechte vorbehalten.</p>
 <div style="display: flex; gap: 20px;">
 <a href="privacy-policy.html" style="color: #e0e0e0; font-size: 13px;">Datenschutzerklärung</a>
 <a href="terms-of-service.html" style="color: #e0e0e0; font-size: 13px;">Nutzungsbedingungen</a>
 </div>
 </div>
 </div>
+<script>document.querySelectorAll('.current-year').forEach(el => el.textContent = new Date().getFullYear());</script>
 </footer>
 <script>
         function googleTranslateElementInit() {

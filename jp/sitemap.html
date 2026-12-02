@@ -39,8 +39,8 @@
 <link href="https://yehsheng.com/sitemap.html" hreflang="x-default" rel="alternate"/>
 <link href="https://yehsheng.com/de/sitemap.html" hreflang="de" rel="alternate"/>
 <link href="https://yehsheng.com/jp/sitemap.html" hreflang="ja" rel="alternate"/>
-<link href="https://yehsheng.com/zh/sitemap.html" hreflang="zh-Hant" rel="alternate"/>
-<link href="https://yehsheng.com/zh-cn/sitemap.html" hreflang="zh-Hans" rel="alternate"/>
+<link href="https://yehsheng.com/zh/sitemap.html" hreflang="zh-TW" rel="alternate"/>
+<link href="https://yehsheng.com/zh-cn/sitemap.html" hreflang="zh-CN" rel="alternate"/>
 <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -367,6 +367,26 @@
         .mobile-menu-drawer { display: none !important; }
     }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "ホーム",
+      "item": "https://yehsheng.com/jp/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "サイトマップ",
+      "item": "https://yehsheng.com/jp/sitemap.html"
+    }
+  ]
+}
+</script>
 </link></link></link></head>
 <body>
 <!-- Top Bar (Klein Blue #002FA7) -->
@@ -397,7 +417,7 @@
 <nav aria-label="メインナビゲーション" class="main-nav" role="navigation" style="background: white; box-shadow: 0 2px 10px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 1000;">
 <div class="container" style="padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; position: relative;">
 <!-- Logo -->
-<a aria-label="Yeh Sheng Homepage" href="index.html" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
+<a aria-label="Yeh Sheng Homepage" href="/jp/" style="display: flex; align-items: center; gap: 14px; text-decoration: none;">
 <img alt="Yeh Sheng Powder Parts Ind. Co. Ltd." height="40" src="../images/logo.png" style="height: 40px; width: auto;" width="49"/>
 <div style="display: flex; flex-direction: column;">
 <span style="font-family: 'Barlow', 'Helvetica Neue', Arial, sans-serif; font-size: 18px; font-weight: 700; color: #111; line-height: 1.2;">冶聖工業股份有限公司</span>
@@ -751,7 +771,7 @@
 <h2 class="sitemap-card-title">会社情報</h2>
 <ul class="sitemap-list">
 <li>
-<a class="sitemap-item-title" href="index.html">ホームページ</a>
+<a class="sitemap-item-title" href="/jp/">ホームページ</a>
 <p class="sitemap-item-desc">プレス・焼結粉末冶金製造サービスを紹介する公式サイトのトップページ。</p>
 </li>
 <li>
@@ -840,13 +860,14 @@
 </div>
 </div>
 <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px;">
-<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© 2026 Yeh Sheng Powder Parts Ind. Co. Ltd. All Rights Reserved.</p>
+<p style="color: #e0e0e0; font-size: 13px; margin: 0;">© <span class="current-year">2026</span> Yeh Sheng Powder Parts Ind. Co. Ltd. All Rights Reserved.</p>
 <div style="display: flex; gap: 20px;">
 <a href="privacy-policy.html" style="color: #e0e0e0; font-size: 13px;">プライバシーポリシー</a>
 <a href="terms-of-service.html" style="color: #e0e0e0; font-size: 13px;">利用規約</a>
 </div>
 </div>
 </div>
+<script>document.querySelectorAll('.current-year').forEach(el => el.textContent = new Date().getFullYear());</script>
 </footer>
 <script>
         function googleTranslateElementInit() {
