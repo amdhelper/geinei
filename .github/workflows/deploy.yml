@@ -25,4 +25,18 @@ jobs:
 
       - name: Deploy via rsync
         run: |
-          rsync -avzr --delete --exclude='.git' --exclude='.github' -e "ssh -p 333 -o StrictHostKeyChecking=no" ./ root@132.226.110.180:/www/xray_web/
+          rsync -avzr --delete --delete-excluded \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='*.py' \
+            --exclude='*.md' \
+            --exclude='*.bak*' \
+            --exclude='.agents' \
+            --exclude='.vscode' \
+            --exclude='.gitignore' \
+            --exclude='.htaccess' \
+            --exclude='images_preview' \
+            --exclude='tools' \
+            --exclude='site_health_report.txt' \
+            -e "ssh -p 333 -o StrictHostKeyChecking=no" \
+            ./ root@132.226.110.180:/www/xray_web/
